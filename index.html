@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoReCa Закуп: умная заявка поставщику для кафе, ресторанов и гостиниц</title>
+<meta name="description" content="Бесплатный онлайн-калькулятор закупок для кафе, ресторанов и гостиниц: заявка поставщику с учётом упаковки и срока годности, без лишних остатков и списаний.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1f4d3a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="HoReCa Закуп: умная заявка поставщику">
+<meta property="og:description" content="Заказывайте ровно столько, сколько нужно: без лишних остатков и списаний.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- ВСТАВЬТЕ СЮДА МЕТА-ТЕГ ОТ GOOGLE SEARCH CONSOLE (строка, которая начинается с <meta name="google-site-verification") -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HoReCa Закуп","description":"Онлайн-калькулятор заявки поставщику для кафе, ресторанов и гостиниц","applicationCategory":"BusinessApplication","inLanguage":"ru","offers":{"@type":"Offer","price":"0","priceCurrency":"KZT"}}</script>
+<style>
+:root{--g:#1f4d3a;--g2:#2a6a50;--ac:#f2a93b;--bg:#f3f7f2;--card:#fff;--tx:#17211c;--mu:#5f6d65;--br:#dbe4dc;--wa:#8a5200;--er:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.1) 1.5px,transparent 0) 0 0/22px 22px,#1f4d3a;color:#fff;padding-bottom:76px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+.top nav a{color:#d6eadd;text-decoration:none;margin-left:22px;font-size:15px}
+.top nav a:hover{color:#fff}
+.hero{padding:34px 0 0}
+h1{margin:0 0 14px;font-size:clamp(30px,5vw,46px);line-height:1.15;font-weight:800;max-width:22ch}
+.hero p{margin:0 0 18px;max-width:58ch;font-size:19px;color:#d6eadd}
+.chips{margin-bottom:24px}
+.chips span{display:inline-block;padding:5px 14px;margin:0 8px 8px 0;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:15px}
+main{margin-top:-44px;position:relative}
+section{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:24px;margin:24px 0;box-shadow:0 2px 12px rgba(23,33,28,.06)}
+h2{margin:0 0 16px;font-size:22px;font-weight:800;display:flex;align-items:center}
+.n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ac);color:#2b1b00;font-size:16px;margin-right:12px;flex:none}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--br);font-size:14px;vertical-align:top}
+th{background:#edf4ee;color:var(--g);font-weight:700}
+tbody tr:hover{background:#f7faf7}
+input{width:100%;padding:8px 9px;border:1px solid var(--br);border-radius:8px;font:inherit;font-size:14px;background:#fff}
+input.bad{border-color:var(--er);background:#fdecea}
+#days{width:90px;margin-left:6px}
+button,.btn{display:inline-block;font:inherit;font-weight:600;font-size:15px;padding:10px 18px;border:0;border-radius:8px;background:var(--g);color:#fff;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s}
+button:hover,.btn:hover{background:var(--g2);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid #86b9a0;outline-offset:2px}
+button.s{background:#e5ebe6;color:var(--tx)}
+button.s:hover{background:#d6e0d8}
+.btn.ac{background:var(--ac);color:#2b1b00;margin-right:8px}
+.btn.ac:hover{background:#f7b955}
+.btn.ol{background:transparent;border:1px solid rgba(255,255,255,.5)}
+.btn.ol:hover{background:rgba(255,255,255,.12)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;margin:2px 4px 2px 0}
+.up{background:#fdeccb;color:var(--wa)}.dn{background:#dfecf9;color:#1d4e89}.ok{background:#e0f1e8;color:var(--g)}.er{background:#fdecea;color:var(--er)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
+.f div{background:var(--bg);border-radius:12px;padding:16px;font-size:14px}
+.f i{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#e0f1e8;font-style:normal;font-size:22px;margin-bottom:10px}
+.f b{display:block;margin-bottom:4px;font-size:16px}
+#msg{color:var(--er);margin-top:10px}
+.tot{margin-top:18px;padding:14px 18px;background:#fff6e3;border-left:5px solid var(--ac);border-radius:8px;font-size:20px;font-weight:800}
+footer{background:var(--g);color:#cfe5d7;text-align:center;font-size:14px;padding:24px 18px;margin-top:40px}
+@media(max-width:560px){.top nav{display:none}.hero p{font-size:17px}}
+@media print{header,footer,#feat,#inp,.row{display:none}main{margin:0}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="top"><a class="logo" href="#">🥐 HoReCa Закуп</a><nav><a href="#feat">Возможности</a><a href="#inp">Калькулятор</a></nav></div>
+<div class="hero">
+<h1>Умная закупка для кафе, ресторанов и гостиниц</h1>
+<p>Введите остатки и потребность. Сайт сам посчитает заявку поставщику: только нужное, целыми упаковками, без лишних остатков и списаний.</p>
+<div class="chips"><span>☕ Кафе</span><span>🍽 Рестораны</span><span>🏨 Гостиницы</span></div>
+<a class="btn ac" href="#inp">Рассчитать заявку</a><a class="btn ol" href="#feat">Что умеет сайт</a>
+</div></div></header>
+
+<main class="w">
+<section id="feat">
+<h2>Что умеет сайт</h2>
+<div class="f">
+<div><i>✅</i><b>Проверка данных</b>Пустые и отрицательные значения подсвечиваются красным (TD01).</div>
+<div><i>📦</i><b>Кратность упаковки</b>Заказываем целыми коробками, лишнего остаётся минимум (US06).</div>
+<div><i>⏳</i><b>Срок годности</b>Предупреждаем, если товар испортится раньше конца периода (US06).</div>
+<div><i>📈</i><b>Скачки спроса</b>Отмечаем изменение потребности на 30% и больше (US07).</div>
+<div><i>📨</i><b>Готовая заявка</b>Файл для Excel и отправка в Telegram (US05, US09).</div>
+</div>
+</section>
+
+<section id="inp">
+<h2><span class="n">1</span>Введите данные о товарах</h2>
+<label>Период закупки, дней: <input id="days" type="number" min="1" value="7"></label>
+<div class="sc" style="margin-top:12px"><table>
+<thead><tr><th>Товар</th><th>Остаток</th><th>Нужно на период</th><th>Было в прошлый период</th><th>В упаковке, шт</th><th>Срок годности, дн.</th><th>Цена за шт, ₸</th><th></th></tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+<div class="row">
+<button class="s" onclick="addRow()">Добавить товар</button>
+<button onclick="calc()">Рассчитать заявку</button>
+</div>
+<div id="msg"></div>
+</section>
+
+<section id="res" hidden>
+<h2><span class="n">2</span>Заявка поставщику</h2>
+<div class="sc"><table>
+<thead><tr><th>Товар</th><th>Заказать, шт</th><th>Упаковок</th><th>Лишнее из-за упаковки</th><th>Сумма, ₸</th><th>Пометки</th></tr></thead>
+<tbody id="rb"></tbody>
+</table></div>
+<div class="tot" id="tot"></div>
+<div class="row">
+<button onclick="csv()">Скачать для Excel</button>
+<button class="s" onclick="cp()">Скопировать текст</button>
+<button class="s" onclick="tg()">Отправить в Telegram</button>
+<button class="s" onclick="window.print()">Печать</button>
+</div>
+</section>
+</main>
+
+<footer>Учебный проект группы ПИ23, Университет «Туран»: Ливазходжиев Динмухамед, Акарал Беркутжан.</footer>
+
+<script>
+const demo=[
+["Кофе в зёрнах, кг",4,20,15,5,180,9500],
+["Молоко 3,2%, л",12,60,40,12,7,550],
+["Сироп ванильный, бут.",2,6,6,6,365,2800],
+["Круассаны, шт",10,70,50,10,3,450],
+["Стаканы 250 мл, шт",300,1200,1000,500,720,18]
+];
+const tb=document.getElementById('tb');
+let order=[],total=0;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n.toLocaleString('ru-RU');
+
+function addRow(v){
+  v=v||["","","","","1","",""];
+  const tr=document.createElement('tr');
+  const ty=['text','number','number','number','number','number','number'];
+  tr.innerHTML=ty.map(t=>'<td><input type="'+t+'" min="0" step="any"></td>').join('')+
+    '<td><button class="s" title="Удалить" onclick="this.closest(\'tr\').remove()">✕</button></td>';
+  tr.querySelectorAll('input').forEach((x,i)=>x.value=v[i]);
+  tb.appendChild(tr);
+}
+
+function calc(){
+  const days=+document.getElementById('days').value||7;
+  const rows=[];let ok=true;
+  tb.querySelectorAll('tr').forEach(tr=>{
+    const f=[...tr.querySelectorAll('input')];
+    f.forEach(x=>x.classList.remove('bad'));
+    const [n,s,d,p,k,sh,pr]=f;
+    const bad=[];
+    if(!n.value.trim())bad.push(n);
+    [s,d,p,sh,pr].forEach(x=>{if(x.value===''||+x.value<0)bad.push(x)});
+    if(!(+k.value>=1))bad.push(k);
+    if(bad.length){bad.forEach(x=>x.classList.add('bad'));ok=false;return}
+    rows.push({n:n.value.trim(),s:+s.value,d:+d.value,p:+p.value,k:+k.value,sh:+sh.value,pr:+pr.value});
+  });
+  const m=document.getElementById('msg');
+  if(!rows.length||!ok){
+    m.textContent=rows.length||!ok?'Исправьте поля, выделенные красным: заполните их неотрицательными числами (упаковка не меньше 1).':'Добавьте хотя бы один товар.';
+    return;
+  }
+  m.textContent='';
+  order=rows.map(r=>{
+    const need=Math.max(0,r.d-r.s);
+    const boxes=Math.ceil(need/r.k);
+    const qty=boxes*r.k;
+    const ch=r.p>0?(r.d-r.p)/r.p*100:0;
+    const tags=[];
+    if(ch>=30)tags.push(['up','Спрос вырос на '+Math.round(ch)+'%']);
+    else if(ch<=-30)tags.push(['dn','Спрос упал на '+Math.abs(Math.round(ch))+'%']);
+    if(r.sh<days)tags.push(['er','Срок годности '+r.sh+' дн. меньше периода: заказывайте частями, примерно '+Math.ceil(days/r.sh)+' поставки']);
+    if(need===0)tags.push(['ok','Остатка хватает']);
+    return Object.assign({},r,{need,boxes,qty,extra:qty-need,sum:qty*r.pr,tags});
+  });
+  total=order.reduce((a,r)=>a+r.sum,0);
+  document.getElementById('rb').innerHTML=order.map(r=>
+    '<tr><td>'+esc(r.n)+'</td><td><b>'+fmt(r.qty)+'</b></td><td>'+r.boxes+'</td><td>'+fmt(r.extra)+'</td><td>'+fmt(r.sum)+'</td><td>'+
+    r.tags.map(t=>'<span class="tag '+t[0]+'">'+t[1]+'</span>').join('')+'</td></tr>').join('');
+  document.getElementById('tot').textContent='Итого к оплате: '+fmt(total)+' ₸';
+  const res=document.getElementById('res');
+  res.hidden=false;
+  res.scrollIntoView({behavior:'smooth'});
+}
+
+function txt(){
+  return 'Заявка поставщику от '+new Date().toLocaleDateString('ru-RU')+'\n'+
+    order.filter(r=>r.qty>0).map((r,i)=>(i+1)+'. '+r.n+': '+r.qty+' шт ('+r.boxes+' уп. по '+r.k+')').join('\n')+
+    '\nИтого: '+fmt(total)+' ₸';
+}
+function csv(){
+  const h='Товар;Количество;Упаковок;Цена;Сумма\n';
+  const b=order.filter(r=>r.qty>0).map(r=>[r.n.replace(/;/g,','),r.qty,r.boxes,r.pr,r.sum].join(';')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+h+b],{type:'text/csv;charset=utf-8'}));
+  a.download='zayavka.csv';a.click();
+}
+function cp(){
+  navigator.clipboard.writeText(txt()).then(()=>alert('Текст заявки скопирован')).catch(()=>alert('Не удалось скопировать. Выделите текст вручную.'));
+}
+function tg(){
+  window.open('https://t.me/share/url?url=%20&text='+encodeURIComponent(txt()),'_blank');
+}
+
+demo.forEach(addRow);
+</script>
+</body>
+</html>
